@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -390,10 +392,13 @@ fun ProductCard(product: Product){
         shape = RoundedCornerShape(16.dp)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ){
+
+        ) {
             Image(
                 painter = painterResource(product.image),
                 contentDescription = product.name,
@@ -406,20 +411,32 @@ fun ProductCard(product: Product){
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text=product.name,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text=product.description,
-                color = Color.Gray
-            )
-            Text(
-                text="$${product.price}",
-                color = Color.Green,
+                text = product.name,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )
+            Text(
+                text = product.description,
+                color = Color.Gray
+            )
+            Text(
+                text = "${ product.price } руб",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Blue
+            )
+            Button(
+                onClick = {
+                    println("Куплен товар: ${product.name}")
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFFD700)
+                )
+            ){
+                Text("Купить")
+            }
         }
     }
 }
