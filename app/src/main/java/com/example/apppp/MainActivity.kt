@@ -387,9 +387,17 @@ fun CatalogScreen(){
 
 @Composable
 fun ProductCard(product: Product){
+    val context = LocalContext.current
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(16.dp),
+        onClick={
+            val intent= Intent(
+                context, ProductActivity::class.java
+            )
+            intent.putExtra("name",product.name)
+            context.startActivity(intent)
+        }
     ) {
         Row(
             modifier = Modifier
