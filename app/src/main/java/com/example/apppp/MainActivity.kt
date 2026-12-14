@@ -371,7 +371,7 @@ fun MainScreen(){
 fun CatalogScreen(){
     var products = mutableListOf<Product>()
     for(i: Int in 1..100){
-        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
+        products.add(Product(i,"Наушники$i","Беспроводные наушники там большой текст хз чтобы ***** в уши$i",i*i,R.drawable.aboba))
     }
 
     LazyVerticalGrid(
@@ -396,6 +396,9 @@ fun ProductCard(product: Product){
                 context, ProductActivity::class.java
             )
             intent.putExtra("name",product.name)
+            intent.putExtra("image",product.image)
+            intent.putExtra("price",product.price)
+            intent.putExtra("description",product.description)
             context.startActivity(intent)
         }
     ) {
