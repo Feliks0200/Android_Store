@@ -70,13 +70,14 @@ fun GreetingPreview3() {
 
 @Composable
 fun StartScreen(){
+    var products = ShopStorage.cart
     var tovars by remember{ mutableIntStateOf(0) }
     var aboba by remember { mutableStateOf(true) }
-    var products = mutableListOf<Product>()
-    for(i: Int in 1..350){
-        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
-        tovars+=1
-    }
+//    var products = mutableListOf<Product>()
+//    for(i: Int in 1..350){
+//        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
+//        tovars+=1
+//    }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {BottomMenu(selected = 2)}

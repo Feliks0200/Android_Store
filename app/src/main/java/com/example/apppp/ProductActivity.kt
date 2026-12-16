@@ -44,6 +44,7 @@ class ProductActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val id=intent.getIntExtra("id",0)
         val name=intent.getStringExtra("name")?:""
         val price=intent.getIntExtra("price",0)
         val image=intent.getIntExtra("image",0)
@@ -51,7 +52,7 @@ class ProductActivity : ComponentActivity() {
 
         setContent {
             APPPPTheme {
-                ProductScreen(name,price,image,description,
+                ProductScreen(id,name,price,image,description,
                     onBack = {
                         finish()
                     })
@@ -61,8 +62,9 @@ class ProductActivity : ComponentActivity() {
 }
 
 @Composable
-fun ProductScreen(name:String,price:Int,image:Int,description:String,onBack:()-> Unit) {
+fun ProductScreen(id:Int,name:String,price:Int,image:Int,description:String,onBack:()-> Unit) {
     var count by remember { mutableIntStateOf(1) }
+    val product = Product(id,name,description,price,image)
     Column(modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(32.dp)) {
         Text(text="Карточка товара",
             fontSize=20.sp,
@@ -101,7 +103,8 @@ fun ProductScreen(name:String,price:Int,image:Int,description:String,onBack:()->
                 Text("Итого")
                 Text("${price*count}")
             }
-            Button(onClick={onBack()}, modifier = Modifier.fillMaxWidth().padding(top=12.dp)){Text("В корзину")}
+            Button(onClick={ShopStorage.addCart(product)
+                onBack()}, modifier = Modifier.fillMaxWidth().padding(top=12.dp)){Text("В корзину")}
             }
     }
 }
@@ -110,6 +113,6 @@ fun ProductScreen(name:String,price:Int,image:Int,description:String,onBack:()->
 @Composable
 fun GreetingPreview5() {
     APPPPTheme {
-        ProductScreen("aboba",333,R.drawable.aboba,"abobas",{})
+        ProductScreen(0,"aboba",333,R.drawable.aboba,"abobas",{})
     }
 }

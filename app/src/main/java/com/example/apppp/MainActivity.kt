@@ -395,6 +395,7 @@ fun ProductCard(product: Product){
             val intent= Intent(
                 context, ProductActivity::class.java
             )
+            intent.putExtra("id",product.id)
             intent.putExtra("name",product.name)
             intent.putExtra("image",product.image)
             intent.putExtra("price",product.price)
@@ -438,7 +439,7 @@ fun ProductCard(product: Product){
             )
             Button(
                 onClick = {
-                    println("Куплен товар: ${product.name}")
+                    ShopStorage.addCart(product)
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
