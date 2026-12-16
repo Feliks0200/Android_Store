@@ -24,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -437,17 +438,25 @@ fun ProductCard(product: Product){
                 fontWeight = FontWeight.Bold,
                 color = Color.Blue
             )
-            Button(
-                onClick = {
-                    ShopStorage.addCart(product)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFFFD700)
-                )
-            ){
-                Text("Купить")
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = {
+                        ShopStorage.addCart(product)
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFFD700)
+                    )
+                ){
+                    Text("Купить")
+                }
+                IconButton(onClick = { ShopStorage.addLove(product)}) {
+                    Icon(
+                        painter = painterResource(R.drawable.baseline_favorite_24),
+                        contentDescription = "избранного",
+                        tint = Color.Red
+                    )
+                }
             }
         }
     }

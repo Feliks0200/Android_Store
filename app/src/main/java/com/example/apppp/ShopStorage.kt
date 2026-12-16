@@ -10,7 +10,7 @@ object ShopStorage {
 
     fun addLove(product: Product){
         if(favorite.none{it.id==product.id}){
-            cart.add(product)
+            favorite.add(product)
         }
     }
     fun addCart(product: Product){

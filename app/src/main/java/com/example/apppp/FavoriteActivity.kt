@@ -66,7 +66,8 @@ fun GreetingPreview2() {
 @Composable
 fun StartScreen2(){
     var aboba by remember { mutableStateOf(true) }
-    var products = mutableListOf<Product>()
+//    var products = mutableListOf<Product>()
+    var products = ShopStorage.favorite
 //    for(i: Int in 1..100){
 //        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
 //    }
