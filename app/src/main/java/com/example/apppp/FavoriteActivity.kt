@@ -67,9 +67,9 @@ fun GreetingPreview2() {
 fun StartScreen2(){
     var aboba by remember { mutableStateOf(true) }
     var products = mutableListOf<Product>()
-    for(i: Int in 1..100){
-        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
-    }
+//    for(i: Int in 1..100){
+//        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
+//    }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {BottomMenu(selected = 1)}

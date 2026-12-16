@@ -1,5 +1,6 @@
 package com.example.apppp
 
+import android.R.attr.fontWeight
 import android.R.attr.onClick
 import android.os.Bundle
 import android.renderscript.Allocation
@@ -126,7 +127,7 @@ fun StartScreen(){
             ) {
                 Text("ИТОГО:",fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    text = "${products.sumOf { it.price }* ShopStorage.getQuanity()} руб",
+                    text = "${products.sumOf { it.price* ShopStorage.getQuanity(it.id) } } руб",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
 

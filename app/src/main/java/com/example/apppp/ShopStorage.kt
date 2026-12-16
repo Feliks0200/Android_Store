@@ -6,7 +6,13 @@ import androidx.compose.runtime.mutableStateMapOf
 object ShopStorage {
     val cart= mutableStateListOf<Product>()
     val quanity = mutableStateMapOf<Int, Int>()
+    val favorite = mutableStateListOf<Product>()
 
+    fun addLove(product: Product){
+        if(favorite.none{it.id==product.id}){
+            cart.add(product)
+        }
+    }
     fun addCart(product: Product){
         if(cart.none{it.id==product.id}){
             cart.add(product)
