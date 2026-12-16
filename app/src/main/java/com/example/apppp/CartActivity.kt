@@ -13,16 +13,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -40,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -72,14 +78,12 @@ fun GreetingPreview3() {
 @Composable
 fun StartScreen(){
     var products = ShopStorage.cart
-    var tovars by remember{ mutableIntStateOf(0) }
     var aboba by remember { mutableStateOf(true) }
     if(products.size<=0){
         aboba=false
     }else{
         aboba=true
     }
-    tovars=products.size
 //    var products = mutableListOf<Product>()
 //    for(i: Int in 1..350){
 //        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
@@ -89,52 +93,58 @@ fun StartScreen(){
         modifier = Modifier.fillMaxSize(),
         bottomBar = {BottomMenu(selected = 2)}
     ) {innerPadding->
-        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-            Box() {
-                Column(modifier = Modifier.padding(16.dp,16.dp,0.dp,0.dp)) {
-                    Text(
-                        text = "Корзина:",
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = "Количество товаров: $tovars",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Light,
-                    )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+        ) {
+            Text(
+                text = "Корзина",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "Товаров в Корзине: ${products.size}",
+                color= Color.Gray
+            )
+            Spacer(Modifier.height(16.dp))
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(products, key = {it.id}){product->
+                    ProductCard2(product)
                 }
             }
-            Box(modifier= Modifier.fillMaxSize()) {
-                if (aboba) {
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(1),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        items(products, key = { it.id }) { index -> ProductCard2(index) }
-                    }
-                } else {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Column() {
-                            Image(
-                                painter = painterResource(R.drawable.baseline_shopping_cart_24),
-                                contentDescription = "Cart",
-                                modifier = Modifier.fillMaxWidth().size(100.dp),
-                                contentScale = ContentScale.Fit
-                            )
-                            Text(
-                                "Ваша Корзина пуста",
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 28.sp
-                            )
-                            Text(
-                                "нажмите на сердечко чтобы добавить в корзину",
-                                fontWeight = FontWeight.Light
-                            )
-                        }
-                    }
-                }
+            HorizontalDivider()
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("ИТОГО:",fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    text = "${products.sumOf { it.price }* ShopStorage.getQuanity()} руб",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            Button(
+                onClick = {},
+                modifier = Modifier.fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFFD700),
+                    contentColor = Color.Black
+                )
+
+            ) {
+                Text("Оформить заказ", fontSize = 18.sp)
             }
         }
     }
@@ -179,7 +189,7 @@ fun ProductCard2(product: Product) {
                     )
 
                     Text(
-                        text = "${product.price} руб",
+                        text = "${product.price*quantity} руб",
                         color = Color.Blue,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
