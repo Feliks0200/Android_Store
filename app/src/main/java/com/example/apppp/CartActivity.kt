@@ -1,5 +1,6 @@
 package com.example.apppp
 
+import android.R.attr.onClick
 import android.os.Bundle
 import android.renderscript.Allocation
 import androidx.activity.ComponentActivity
@@ -73,6 +74,12 @@ fun StartScreen(){
     var products = ShopStorage.cart
     var tovars by remember{ mutableIntStateOf(0) }
     var aboba by remember { mutableStateOf(true) }
+    if(products.size<=0){
+        aboba=false
+    }else{
+        aboba=true
+    }
+    tovars=products.size
 //    var products = mutableListOf<Product>()
 //    for(i: Int in 1..350){
 //        products.add(Product(i,"Наушники$i","Беспроводные$i",i*i,R.drawable.aboba))
@@ -136,6 +143,7 @@ fun StartScreen(){
 
 @Composable
 fun ProductCard2(product: Product) {
+    val quantity = ShopStorage.getQuanity(product.id)
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp)
@@ -178,7 +186,7 @@ fun ProductCard2(product: Product) {
                     )
                 }
 
-                IconButton(onClick = {}) {
+                IconButton(onClick = { ShopStorage.deleteCart(product)}) {
                     Icon(
                         painter = painterResource(R.drawable.baseline_delete_24),
                         contentDescription = "Удалить из избранного",
@@ -201,13 +209,16 @@ fun ProductCard2(product: Product) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     TextButton(
-                        onClick = {}
+                        enabled = quantity>1,
+                        onClick = {
+                            ShopStorage.decrease(product.id)
+                        }
                     ) {
                         Text("-", fontSize = 27.sp)
                     }
-                    Text("1")
+                    Text("$quantity")
                     TextButton(
-                        onClick = {}
+                        onClick = {ShopStorage.increase(product.id)}
                     ) {
                         Text("+", fontSize = 20.sp)
                     }
