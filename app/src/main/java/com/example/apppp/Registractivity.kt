@@ -166,33 +166,32 @@ fun RegistrScreen() {
 
 
                         Row(
-                            modifier = Modifier,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                            modifier = Modifier
+
                         ) {
 
                             Button(
                                 onClick = {},
-                                shape = CircleShape,
+                                modifier = Modifier.width(130.dp)
                             ){
                                 Text("Назад")
                             }
 
 //цвет кнопки 3959b9
                             Button(
-                                onClick = {},
-                                shape = CircleShape,
-
+                                onClick = {
+                                    val acc = Account(1,name.toString(),email.toString(),password.toString(),R.drawable.chel)
+                                    AccountStorage.addUser(acc)
+                                },
+                                enabled = ,
+                                modifier = Modifier.width(140.dp)
+                                    .padding(start = 5.dp)
                             ){
                                 Text("Создать")
                             }
-
                         }
-
                     }
-
-
                 }
-
             }
         }
     }
