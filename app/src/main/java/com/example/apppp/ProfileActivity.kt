@@ -5,19 +5,34 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,49 +60,445 @@ fun GreetingPreview4() {
 }
 
 @Composable
-fun StartScreen3(){
+fun StartScreen3() {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        bottomBar = {BottomMenu(selected = 3)}
-    ) {innerPadding->
-        Box(
-            modifier= Modifier.fillMaxSize().padding(innerPadding),
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
+        bottomBar = { BottomMenu(selected = 3) }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(Color(0xFF696969))
+                .verticalScroll(rememberScrollState()
+                )) {
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.Center ,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
-                    text = "Настройки:",
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
+                    text = "Профиль",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold ,
+                    color = Color.White
+
                 )
-            }
-        }
-        Box(modifier = Modifier.padding(40.dp).fillMaxSize()){
-            Column(modifier = Modifier.padding(40.dp).fillMaxSize()) {
-                Image(
-                    painter = painterResource(R.drawable.account),
-                    contentDescription = "Cart",
-                    modifier = Modifier.fillMaxWidth().size(100.dp),
-                    contentScale = ContentScale.Fit
-                )
-                Text(text="-----------------------------------------------",
-                    modifier = Modifier.padding(top = 140.dp))
-                Text(text = "Preferences",
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Bold,)
-                Text("-----------------------------------------------")
-                Text(text = "Account",
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Bold,)
-                Text("-----------------------------------------------")
-                Text(text = "Help",
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Bold,)
-                Text("-----------------------------------------------")
-                Text(text = "aboba",
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Bold,)
 
             }
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF808080)
+                )
+            ) {
+                Column{
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+
+                            .clickable { println("Клик на профиль") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(R.drawable.chel),
+                            contentDescription = "челик",
+                            modifier = Modifier
+                                .size(64.dp)
+                                .clip(CircleShape),
+                            contentScale = ContentScale.Crop
+                        )
+
+                        Column(
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                text = "Челик",
+                                color = Color.White,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "aboba@aboba.aboba",
+                                color = Color.Gray,
+                                fontWeight = FontWeight.Bold ,
+                                fontSize = 18.sp
+                            )
+                        }
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = "стрелка",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { println("Клик на бонусы") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.account),
+                            contentDescription = "акк",
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text(
+                            text = "Бонусы",
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = "стрелка",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { println("Клик по уведомлениям") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.notifications),
+                            contentDescription = "уведмоления",
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text(
+                            text = "Уведомления",
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = "стрелка",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+            }
+
+            Card(  modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF808080) )) {
+                Column {
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик по локации") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.location),
+                            contentDescription = "локация",
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Краснодар" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = "стрелка",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик Магазин по умолчанию") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.store_icon_profil),
+                            contentDescription = "магаз",
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Магазин по умолчанию" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = "стрелка",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+            }
+
+            Card(  modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF808080) )) {
+                Column {
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик по заказам") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.order),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Заказы" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик мои отзывы") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.reviews),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Мои отзывы" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик Сравнение") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.comparison),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Сравнение" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик Подписка") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.subscriptions),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Подписки" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+                }
+            }
+
+            Card(  modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF808080) )) {
+
+                Column {
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик Подержка") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.support),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Подписки" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Divider(
+                        color = Color(0xFFA9A9A9),
+                        thickness = 5.dp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    )
+
+                    Row(
+                        modifier = Modifier
+
+                            .fillMaxWidth()
+                            .clickable { println("Клик Настройки") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.settings),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Text("Настройки" ,
+                            color = Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold ,
+                            modifier = Modifier.weight(1f))
+                        Icon(
+                            painter = painterResource(R.drawable.arrow),
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+
+                }
+            }
+
         }
     }
 }
