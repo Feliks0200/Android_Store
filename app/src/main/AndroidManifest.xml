@@ -47,6 +47,12 @@
             android:label="@string/title_activity_product"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Guestactivity"
+            android:exported="false"
+            android:label="@string/title_activity_guestactivity"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
