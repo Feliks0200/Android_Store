@@ -166,13 +166,13 @@ fun RegistrScreen() {
 
 
                         Row(
-                            modifier = Modifier
-
+                            modifier = Modifier,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
 
                             Button(
                                 onClick = {},
-                                modifier = Modifier.width(130.dp)
+                                shape = CircleShape,
                             ){
                                 Text("Назад")
                             }
@@ -180,8 +180,8 @@ fun RegistrScreen() {
 //цвет кнопки 3959b9
                             Button(
                                 onClick = {},
-                                modifier = Modifier.width(140.dp)
-                                    .padding(start = 5.dp)
+                                shape = CircleShape,
+
                             ){
                                 Text("Создать")
                             }
