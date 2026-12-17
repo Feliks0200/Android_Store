@@ -59,6 +59,7 @@ fun GreetingPreview4() {
     }
 }
 
+
 @Composable
 fun StartScreen3() {
     Scaffold(
@@ -69,7 +70,7 @@ fun StartScreen3() {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color(0xFF696969))
+                .background(Color(0xFF141414))
                 .verticalScroll(rememberScrollState()
                 )) {
 
@@ -89,14 +90,14 @@ fun StartScreen3() {
                 )
 
             }
-
+            //-----------------------------------------------------------
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF808080)
+                    containerColor = Color(0xFF1E1E1E)
                 )
             ) {
                 Column{
@@ -112,7 +113,7 @@ fun StartScreen3() {
                     ) {
                         Image(
                             painter = painterResource(R.drawable.chel),
-                            contentDescription = "челик",
+                            contentDescription = null,
                             modifier = Modifier
                                 .size(64.dp)
                                 .clip(CircleShape),
@@ -129,7 +130,7 @@ fun StartScreen3() {
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "aboba@aboba.aboba",
+                                text = "qeweqwe@inbox.ru",
                                 color = Color.Gray,
                                 fontWeight = FontWeight.Bold ,
                                 fontSize = 18.sp
@@ -137,13 +138,13 @@ fun StartScreen3() {
                         }
                         Icon(
                             painter = painterResource(R.drawable.arrow),
-                            contentDescription = "стрелка",
+                            contentDescription = null,
                             tint = Color.Gray,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -157,7 +158,7 @@ fun StartScreen3() {
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.account),
-                            contentDescription = "акк",
+                            contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(30.dp)
                         )
@@ -170,13 +171,13 @@ fun StartScreen3() {
                         )
                         Icon(
                             painter = painterResource(R.drawable.arrow),
-                            contentDescription = "стрелка",
+                            contentDescription = null,
                             tint = Color.Gray,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -191,7 +192,7 @@ fun StartScreen3() {
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.notifications),
-                            contentDescription = "уведмоления",
+                            contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(30.dp)
                         )
@@ -204,20 +205,20 @@ fun StartScreen3() {
                         )
                         Icon(
                             painter = painterResource(R.drawable.arrow),
-                            contentDescription = "стрелка",
+                            contentDescription = null,
                             tint = Color.Gray,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 }
             }
-
+//    ---------------------------------------------------------------------------------------
             Card(  modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF808080) )) {
+                    containerColor = Color(0xFF1E1E1E) )) {
                 Column {
                     Row(
                         modifier = Modifier
@@ -230,7 +231,7 @@ fun StartScreen3() {
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.location),
-                            contentDescription = "локация",
+                            contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(30.dp)
                         )
@@ -241,7 +242,7 @@ fun StartScreen3() {
                             modifier = Modifier.weight(1f))
                         Icon(
                             painter = painterResource(R.drawable.arrow),
-                            contentDescription = "стрелка",
+                            contentDescription = null,
                             tint = Color.Gray,
                             modifier = Modifier.size(24.dp)
                         )
@@ -249,7 +250,7 @@ fun StartScreen3() {
 
 
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -266,7 +267,7 @@ fun StartScreen3() {
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.store_icon_profil),
-                            contentDescription = "магаз",
+                            contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(30.dp)
                         )
@@ -277,20 +278,21 @@ fun StartScreen3() {
                             modifier = Modifier.weight(1f))
                         Icon(
                             painter = painterResource(R.drawable.arrow),
-                            contentDescription = "стрелка",
+                            contentDescription = null,
                             tint = Color.Gray,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 }
             }
+//            ------------------------------------------------------------------------------
 
             Card(  modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF808080) )) {
+                    containerColor = Color(0xFF1E1E1E) )) {
                 Column {
                     Row(
                         modifier = Modifier
@@ -322,7 +324,7 @@ fun StartScreen3() {
 
 
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -357,7 +359,7 @@ fun StartScreen3() {
                     }
 
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -391,7 +393,7 @@ fun StartScreen3() {
                     }
 
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
@@ -432,7 +434,7 @@ fun StartScreen3() {
                 .padding(bottom = 16.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF808080) )) {
+                    containerColor = Color(0xFF1E1E1E) )) {
 
                 Column {
                     Row(
@@ -463,7 +465,7 @@ fun StartScreen3() {
                         )
                     }
                     Divider(
-                        color = Color(0xFFA9A9A9),
+                        color = Color(0xFF333333),
                         thickness = 5.dp,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                     )
