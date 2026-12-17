@@ -1,6 +1,7 @@
 package com.example.apppp
 
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,9 +17,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
@@ -76,15 +79,13 @@ fun RegistrScreen() {
     val password = rememberTextFieldState()
 
         Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().background(Color(0xFF1E1E1E))
     ) {
 
 
         Card(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            shape = RoundedCornerShape(16.dp),
+                .fillMaxWidth(),
             colors = CardDefaults.cardColors(
                 containerColor = Color(0xFF1E1E1E)
             )
@@ -95,7 +96,7 @@ fun RegistrScreen() {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(){
-                    Text("Регестрация" , color = Color.White ,
+                    Text("Регистрация" , color = Color.White ,
                         fontWeight = FontWeight.Bold,
                         fontSize = 30.sp
                         )
@@ -161,8 +162,37 @@ fun RegistrScreen() {
 
                                 )
                         )
+
+
+
+                        Row(
+                            modifier = Modifier
+
+                        ) {
+
+                            Button(
+                                onClick = {},
+                                modifier = Modifier.width(130.dp)
+                            ){
+                                Text("Назад")
+                            }
+
+//цвет кнопки 3959b9
+                            Button(
+                                onClick = {},
+                                modifier = Modifier.width(140.dp)
+                                    .padding(start = 5.dp)
+                            ){
+                                Text("Создать")
+                            }
+
+                        }
+
                     }
+
+
                 }
+
             }
         }
     }
