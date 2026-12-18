@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.apppp.BottomMenu
 import com.example.apppp.ProductActivity
 import com.example.apppp.R
+import com.example.apppp.obj.AccountStorage
 import com.example.apppp.ui.theme.APPPPTheme
 
 class ProfileActivity : ComponentActivity() {
@@ -96,7 +97,6 @@ fun StartScreen3() {
 
             }
             //-----------------------------------------------------------
-
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -141,7 +141,7 @@ fun StartScreen3() {
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "qeweqwe@inbox.ru",
+                                text = "Почта",
                                 color = Color.Gray,
                                 fontWeight = FontWeight.Bold ,
                                 fontSize = 18.sp
@@ -164,7 +164,7 @@ fun StartScreen3() {
                             .fillMaxWidth()
                             .clickable {
                                 val intent = Intent(context, BonusActivity::class.java)
-                               context.startActivity(intent)
+                                context.startActivity(intent)
                             }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
