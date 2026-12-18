@@ -1,5 +1,6 @@
 package com.example.apppp
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,10 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat.startActivity
 import com.example.apppp.ui.theme.APPPPTheme
 
 class ProfileActivity : ComponentActivity() {
@@ -62,6 +65,8 @@ fun GreetingPreview4() {
 
 @Composable
 fun StartScreen3() {
+    val context = LocalContext.current
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = { BottomMenu(selected = 3) }
@@ -151,7 +156,10 @@ fun StartScreen3() {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { println("Клик на бонусы") }
+                            .clickable {
+                                val intent = Intent(context, BonusActivity::class.java)
+                               context.startActivity(intent)
+                            }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -185,7 +193,10 @@ fun StartScreen3() {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { println("Клик по уведомлениям") }
+                            .clickable {
+                                val intent = Intent(context , NotificationActivity:: class.java)
+                                context.startActivity(intent)
+                            }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -452,7 +463,7 @@ fun StartScreen3() {
                             tint = Color.White,
                             modifier = Modifier.size(30.dp)
                         )
-                        Text("Подписки" ,
+                        Text("Поддержка" ,
                             color = Color.White,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold ,

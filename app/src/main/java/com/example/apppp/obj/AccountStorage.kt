@@ -1,8 +1,7 @@
-package com.example.apppp
+package com.example.apppp.obj
 
 import androidx.compose.runtime.mutableStateListOf
-import com.example.apppp.ShopStorage.cart
-import com.example.apppp.ShopStorage.favorite
+import com.example.apppp.Data_Class.Account
 import kotlin.collections.none
 
 object AccountStorage {
@@ -20,7 +19,7 @@ object AccountStorage {
             users.remove(user)
         }
     }
-    fun changeName(user: Account,newName:String){
+    fun changeName(user: Account, newName:String){
         if(users.none{it.id==user.id}){
 
         }else{
@@ -29,11 +28,11 @@ object AccountStorage {
             val password = user.password
             val image = user.image
             val email = user.email
-            val newUserName = Account(id,newName,email,password,image)
+            val newUserName = Account(id, newName, email, password, image)
             users.add(newUserName)
         }
     }
-    fun changeEmail(user: Account,email:String){
+    fun changeEmail(user: Account, email:String){
         if(users.none{it.id==user.id}){
 
         }else{
@@ -42,11 +41,11 @@ object AccountStorage {
             val password = user.password
             val image = user.image
             val name = user.name
-            val newUserName = Account(id,name,email,password,image)
+            val newUserName = Account(id, name, email, password, image)
             users.add(newUserName)
         }
     }
-    fun changePassword(user: Account,password:String){
+    fun changePassword(user: Account, password:String){
         if(users.none{it.id==user.id}){
 
         }else{
@@ -55,11 +54,11 @@ object AccountStorage {
             val email = user.email
             val image = user.image
             val name = user.name
-            val newUserName = Account(id,name,email,password,image)
+            val newUserName = Account(id, name, email, password, image)
             users.add(newUserName)
         }
     }
-    fun changeImage(user: Account,image:Int){
+    fun changeImage(user: Account, image:Int){
         if(users.none{it.id==user.id}){
 
         }else{
@@ -68,7 +67,7 @@ object AccountStorage {
             val password = user.password
             val email = user.email
             val name = user.name
-            val newUserName = Account(id,name,email,password,image)
+            val newUserName = Account(id, name, email, password, image)
             users.add(newUserName)
         }
     }

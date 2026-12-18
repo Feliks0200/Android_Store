@@ -59,6 +59,18 @@
             android:label="@string/title_activity_registractivity"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".BonusActivity"
+            android:exported="false"
+            android:label="@string/title_activity_bonus"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".NotificationActivity"
+            android:exported="false"
+            android:label="@string/title_activity_notification"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
