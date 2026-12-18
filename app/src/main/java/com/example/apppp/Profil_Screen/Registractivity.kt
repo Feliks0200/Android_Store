@@ -66,7 +66,7 @@ fun RegistrScreen() {
     val email = rememberTextFieldState()
     val password = rememberTextFieldState()
 
-        Box(
+    Box(
         modifier = Modifier.fillMaxSize().background(Color(0xFF1E1E1E))
     ) {
 
