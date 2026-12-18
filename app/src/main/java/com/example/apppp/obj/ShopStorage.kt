@@ -1,7 +1,7 @@
-package com.example.apppp
-import androidx.compose.runtime.mutableIntStateOf
+package com.example.apppp.obj
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
+import com.example.apppp.Data_Class.Product
 
 object ShopStorage {
     val cart= mutableStateListOf<Product>()

@@ -1,4 +1,4 @@
-package com.example.apppp
+package com.example.apppp.Data_Class
 
 data class Product(
     val id:Int,

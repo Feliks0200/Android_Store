@@ -45,6 +45,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apppp.Data_Class.MenuItem
+import com.example.apppp.Data_Class.Product
+import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
 
 class MainActivity : ComponentActivity() {
@@ -372,7 +375,15 @@ fun MainScreen(){
 fun CatalogScreen(){
     var products = mutableListOf<Product>()
     for(i: Int in 1..100){
-        products.add(Product(i,"Наушники$i","Беспроводные наушники там большой текст хз чтобы ***** в уши$i",i*i,R.drawable.aboba))
+        products.add(
+            Product(
+                i,
+                "Наушники$i",
+                "Беспроводные наушники там большой текст хз чтобы ***** в уши$i",
+                i * i,
+                R.drawable.aboba
+            )
+        )
     }
 
     LazyVerticalGrid(
@@ -468,10 +479,10 @@ fun BottomMenu(selected: Int = 0){
     val selected by remember { mutableIntStateOf(0) }
 
     val menuIcons = listOf(
-        MenuItem("Catalog",R.drawable.glav),
-        MenuItem("Saved",R.drawable.saved),
-        MenuItem("Cart",R.drawable.cart),
-        MenuItem("Account",R.drawable.account),
+        MenuItem("Catalog", R.drawable.glav),
+        MenuItem("Saved", R.drawable.saved),
+        MenuItem("Cart", R.drawable.cart),
+        MenuItem("Account", R.drawable.account),
     )
 
     NavigationBar{
