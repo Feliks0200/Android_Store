@@ -170,7 +170,12 @@ fun RegistrScreen() {
                         ) {
 
                             Button(
-                                onClick = {},
+                                onClick = {
+                                    val intent= Intent(
+                                        context, ProfileActivity::class.java
+                                    )
+                                    context.startActivity(intent)
+                                },
                                 modifier = Modifier.width(130.dp)
                             ){
                                 Text("Назад")

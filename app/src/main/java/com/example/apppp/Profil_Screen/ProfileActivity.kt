@@ -351,7 +351,10 @@ fun StartScreen3() {
                         modifier = Modifier
 
                             .fillMaxWidth()
-                            .clickable { println("Клик мои отзывы") }
+                            .clickable {
+                                val intent = Intent(context, ReviewsActivity::class.java)
+                                context.startActivity(intent)
+                            }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)

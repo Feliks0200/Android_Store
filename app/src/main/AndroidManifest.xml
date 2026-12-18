@@ -71,6 +71,12 @@
             android:label="@string/title_activity_notification"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Profil_Screen.ReviewsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_reviews"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
