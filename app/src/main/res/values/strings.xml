@@ -10,4 +10,5 @@
     <string name="title_activity_notification">NotificationActivity</string>
     <string name="title_activity_reviews">ReviewsActivity</string>
     <string name="title_activity_subscriptions">SubscriptionsActivity</string>
+    <string name="title_activity_order">OrderActivity</string>
 </resources>
