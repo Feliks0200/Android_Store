@@ -77,6 +77,12 @@
             android:label="@string/title_activity_reviews"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Profil_Screen.SubscriptionsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_subscriptions"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -25,8 +25,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -117,11 +119,21 @@ fun StartScreen(){
             ) {
                 items(products, key = {it.id}){product->
                     ProductCard2(product=product,onDelete={
+                        val  qantity = ShopStorage.getQuanity(product.id )
                         ShopStorage.deleteCart(product)
                         scope.launch {
-                            snackbarHostState.showSnackbar(
-                                message="Товар удален"
+
+                            val result = snackbarHostState.showSnackbar(
+                                message="Товар удален",
+                                actionLabel = "Отменить",
+                                duration = SnackbarDuration.Long
                             )
+                            if (result== SnackbarResult.ActionPerformed){
+                                if (ShopStorage.cart.none(){it.id==product.id}){
+                                    ShopStorage.addCart(product)
+                                    ShopStorage.quanity[product.id]=qantity
+                                }
+                            }
                         }
                     })
                 }

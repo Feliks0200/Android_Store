@@ -94,14 +94,6 @@ fun ReviewsScreen(){
                 )
 
             }
-
-
-
-
-
-
-
-
             Box(
                 modifier = Modifier.padding(top = 270.dp),
                 contentAlignment = Alignment.Center
