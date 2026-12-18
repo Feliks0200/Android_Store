@@ -1,5 +1,6 @@
 package com.example.apppp.Profil_Screen
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,11 +28,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apppp.Data_Class.Account
+import com.example.apppp.MainActivity
+import com.example.apppp.ProductActivity
 import com.example.apppp.R
 import com.example.apppp.obj.AccountStorage
 import com.example.apppp.ui.theme.APPPPTheme
@@ -65,6 +69,15 @@ fun RegistrScreen() {
     val name = rememberTextFieldState()
     val email = rememberTextFieldState()
     val password = rememberTextFieldState()
+    val context = LocalContext.current
+    var enabledButton = false
+    if(name.text.isNotBlank()){
+        if(email.text.isNotBlank()){
+            if(password.text.isNotBlank()){
+                enabledButton=true
+            }
+        }
+    }
 
         Box(
         modifier = Modifier.fillMaxSize().background(Color(0xFF1E1E1E))
@@ -146,8 +159,6 @@ fun RegistrScreen() {
                             shape =  RoundedCornerShape(20.dp),
                             colors = TextFieldDefaults.colors(
                                 unfocusedContainerColor = Color(0XFF44444E),
-
-
                                 )
                         )
 
@@ -167,6 +178,7 @@ fun RegistrScreen() {
 
 //цвет кнопки 3959b9
                             Button(
+                                enabled = enabledButton,
                                 onClick = {
                                     val acc = Account(
                                         1,
@@ -175,7 +187,11 @@ fun RegistrScreen() {
                                         password.toString(),
                                         R.drawable.chel
                                     )
+                                    val intent= Intent(
+                                        context, ProfileActivity::class.java
+                                    )
                                     AccountStorage.addUser(acc)
+                                    context.startActivity(intent)
                                 },
 
                                 modifier = Modifier.width(140.dp)

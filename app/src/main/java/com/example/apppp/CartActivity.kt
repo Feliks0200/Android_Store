@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -144,6 +145,7 @@ fun StartScreen(){
 @Composable
 fun ProductCard2(product: Product) {
     val quantity = ShopStorage.getQuanity(product.id)
+    var showDialog by remember{mutableStateOf(false)}
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp)
@@ -186,7 +188,7 @@ fun ProductCard2(product: Product) {
                     )
                 }
 
-                IconButton(onClick = { ShopStorage.deleteCart(product)}) {
+                IconButton(onClick = { showDialog=true}) {
                     Icon(
                         painter = painterResource(R.drawable.baseline_delete_24),
                         contentDescription = "Удалить из избранного",
@@ -223,6 +225,30 @@ fun ProductCard2(product: Product) {
                         Text("+", fontSize = 20.sp)
                     }
                 }
+            }
+            if(showDialog){
+                AlertDialog(
+                    onDismissRequest = {
+                        showDialog=false
+                    },
+                    title={
+                        Text("Удаление товара")
+                    },
+                    text={
+                        Text("Вы уверенны что хотите удалить товар ${product.name}?")
+                    },
+                    confirmButton = {
+                        TextButton(onClick = {
+                           ShopStorage.deleteCart(product)
+                           showDialog=false
+                        }){Text("Удалить")}
+                    },
+                    dismissButton = {
+                        TextButton(onClick={
+                            showDialog=false
+                        }){Text("Не удалять")}
+                    }
+                )
             }
         }
     }
