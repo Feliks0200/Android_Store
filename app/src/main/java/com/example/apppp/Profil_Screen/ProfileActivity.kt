@@ -38,6 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apppp.BottomMenu
+import com.example.apppp.CartActivity
 import com.example.apppp.ProductActivity
 import com.example.apppp.R
 import com.example.apppp.obj.AccountStorage
@@ -315,7 +316,10 @@ fun StartScreen3() {
                         modifier = Modifier
 
                             .fillMaxWidth()
-                            .clickable { println("Клик по заказам") }
+                            .clickable {
+                                val intent = Intent(context, CartActivity::class.java)
+                                context.startActivity(intent)
+                            }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
