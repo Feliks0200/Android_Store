@@ -2,6 +2,7 @@ package com.example.apppp.obj
 
 import androidx.compose.runtime.mutableStateListOf
 import com.example.apppp.Data_Class.Account
+import com.example.apppp.obj.ShopStorage.quanity
 import kotlin.collections.none
 
 object AccountStorage {
@@ -11,6 +12,9 @@ object AccountStorage {
         if(users.none{it.id==user.id}){
             users.add(user)
         }
+    }
+    fun getUser(id:Int): Account? {
+        return users[id]?:null
     }
     fun deleteUser(user: Account){
         if(users.none{it.id==user.id}){
