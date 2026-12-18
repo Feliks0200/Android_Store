@@ -25,6 +25,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.example.apppp.Data_Class.Product
 import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
+import kotlinx.coroutines.launch
 
 class CartActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,7 +90,10 @@ fun StartScreen(){
 //    }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        bottomBar = {BottomMenu(selected = 2)}
+        bottomBar = {BottomMenu(selected = 2)},
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        }
     ) {innerPadding->
         Column(
             modifier = Modifier
@@ -111,7 +116,14 @@ fun StartScreen(){
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(products, key = {it.id}){product->
-                    ProductCard2(product)
+                    ProductCard2(product=product,onDelete={
+                        ShopStorage.deleteCart(product)
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                message="Товар удален"
+                            )
+                        }
+                    })
                 }
             }
             HorizontalDivider()
@@ -149,7 +161,7 @@ fun StartScreen(){
 
 
 @Composable
-fun ProductCard2(product: Product) {
+fun ProductCard2(product: Product,onDelete:()-> Unit) {
     val quantity = ShopStorage.getQuanity(product.id)
     var showDialog by remember{mutableStateOf(false)}
     Card(
@@ -245,7 +257,7 @@ fun ProductCard2(product: Product) {
                     },
                     confirmButton = {
                         TextButton(onClick = {
-                           ShopStorage.deleteCart(product)
+                           onDelete()
                            showDialog=false
                         }){Text("Удалить")}
                     },
