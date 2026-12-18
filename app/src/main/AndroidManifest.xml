@@ -30,7 +30,7 @@
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ProfileActivity"
+            android:name=".Profil_Screen.ProfileActivity"
             android:exported="false"
             android:label="@string/title_activity_profile"
             android:theme="@style/Theme.APPPP"
@@ -54,19 +54,19 @@
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Registractivity"
+            android:name=".Profil_Screen.Registractivity"
             android:exported="false"
             android:label="@string/title_activity_registractivity"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".BonusActivity"
+            android:name=".Profil_Screen.BonusActivity"
             android:exported="false"
             android:label="@string/title_activity_bonus"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".NotificationActivity"
+            android:name=".Profil_Screen.NotificationActivity"
             android:exported="false"
             android:label="@string/title_activity_notification"
             android:theme="@style/Theme.APPPP"
