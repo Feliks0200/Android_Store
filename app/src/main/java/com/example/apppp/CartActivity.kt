@@ -1,5 +1,6 @@
 package com.example.apppp
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -51,6 +53,7 @@ import com.example.apppp.Data_Class.Product
 import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
 import kotlinx.coroutines.launch
+import kotlin.jvm.java
 
 class CartActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,6 +83,11 @@ fun StartScreen(){
     val scope = rememberCoroutineScope()
     val products = ShopStorage.cart
     var aboba by remember { mutableStateOf(true) }
+
+    var showDialogTrans by remember{mutableStateOf(false)}
+
+    val context = LocalContext.current
+
     if(products.isEmpty()){
         aboba=false
     }else{
@@ -155,7 +163,9 @@ fun StartScreen(){
             }
             Spacer(Modifier.height(12.dp))
             Button(
-                onClick = {},
+                onClick = {
+                    showDialogTrans=true
+                },
                 modifier = Modifier.fillMaxWidth()
                     .height(50.dp),
                 shape = RoundedCornerShape(12.dp),
@@ -167,6 +177,31 @@ fun StartScreen(){
             ) {
                 Text("Оформить заказ", fontSize = 18.sp)
             }
+        }
+        if(showDialogTrans){
+            AlertDialog(
+                onDismissRequest = {
+                    showDialogTrans=false
+                },
+                title={
+                    Text("Потвердить оформления заказа")
+                },
+                text={
+                    Text("Вы уверенны что хотите оформить заказ?")
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val intent = Intent(context, OrderActivity::class.java)
+                        context.startActivity(intent)
+                        showDialogTrans=false
+                    }){Text("Потвердить")}
+                },
+                dismissButton = {
+                    TextButton(onClick={
+                        showDialogTrans=false
+                    }){Text("Отмена")}
+                }
+            )
         }
     }
 }
