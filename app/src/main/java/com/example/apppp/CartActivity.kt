@@ -132,6 +132,7 @@ fun StartScreen(){
                                 if (ShopStorage.cart.none(){it.id==product.id}){
                                     ShopStorage.addCart(product)
                                     ShopStorage.quanity[product.id]=qantity
+
                                 }
                             }
                         }
