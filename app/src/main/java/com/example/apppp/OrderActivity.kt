@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -25,6 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -45,12 +47,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.HorizontalAlignmentLine
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apppp.Profil_Screen.RegistrScreen
 import com.example.apppp.ui.theme.APPPPTheme
-import com.example.myapplication.ui.theme.MyApplicationTheme
 import java.nio.channels.Selector
 
 class MainActivity : ComponentActivity() {
@@ -66,6 +69,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Preview(showBackground = true)
 @Composable
 fun OrderMenu(){
     val name = rememberTextFieldState()
@@ -80,23 +84,31 @@ fun OrderMenu(){
     var rub by remember { mutableIntStateOf(0) }
     val result by remember { mutableStateOf("") }
     var delivery by remember { mutableStateOf(false) }
-    Box(modifier = Modifier.background(Color.Gray)){
+    Box(modifier = Modifier.background(Color(0xFF141414))){
         Box(modifier = Modifier
             .padding(10.dp)
-            .fillMaxSize()){
+            .fillMaxSize()
+
+        ){
             Box(modifier=Modifier
                 .clip(RoundedCornerShape(15.dp))
                 .background(Color.White)){
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.Red)
+                        .background(Color(0xFF333333))
                         .height(100.dp)
                         .padding(10.dp),
                     ){
-                        Column() {
-                            Text("<=3 Pizza house", fontSize = 40.sp,color=Color.White)
-                            Text("Собери свою пиццу",color=Color.White)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+
+                        ) {
+
+                            Text("Оформление заказа" ,
+                                fontSize = 30.sp,
+                                color = Color.White)
+
                         }
                     }
                     Box(modifier = Modifier.padding(5.dp)){
