@@ -38,6 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apppp.BottomMenu
+import com.example.apppp.ProductActivity
 import com.example.apppp.R
 import com.example.apppp.ui.theme.APPPPTheme
 
@@ -95,6 +96,7 @@ fun StartScreen3() {
 
             }
             //-----------------------------------------------------------
+
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -110,7 +112,12 @@ fun StartScreen3() {
                         modifier = Modifier
                             .fillMaxWidth()
 
-                            .clickable { println("Клик на профиль") }
+                            .clickable {
+                                val intent = Intent(
+                                    context, Registractivity::class.java
+                                )
+                                context.startActivity(intent)
+                            }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
