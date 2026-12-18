@@ -93,7 +93,8 @@ fun OrderMenu(){
             Box(modifier=Modifier
                 .clip(RoundedCornerShape(15.dp))
                 .background(Color.White)){
-                Column(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.fillMaxSize()
+                    .background(Color(0xFF333333))) {
                     Box(modifier = Modifier
                         .fillMaxWidth()
                         .background(Color(0xFF333333))
@@ -112,8 +113,12 @@ fun OrderMenu(){
                         }
                     }
                     Box(modifier = Modifier.padding(5.dp)){
-                        Column() {
-                            Text("Имя клиента:")
+                        Column(
+                            modifier = Modifier.background(Color(0xFF333333))
+                        ) {
+                            Text("Имя клиента:",
+                                color = Color.White,
+                                fontSize = 30.sp)
                             TextField(
                                 state=name,
                                 modifier = Modifier.fillMaxWidth(),
@@ -123,9 +128,12 @@ fun OrderMenu(){
                                 lineLimits = TextFieldLineLimits.SingleLine
                             )
                             Box(modifier = Modifier.fillMaxWidth()){
-                                Column() {
+                                Column(
+                                    modifier = Modifier
+                                        .background(Color(0xFF333333))
+                                ) {
                                     Column() {
-                                        Text("Размер пиццы:", fontWeight = FontWeight.Bold)
+                                        Text("Размер пиццы:", fontWeight = FontWeight.Bold, color = Color.White , fontSize = 20.sp)
                                         Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
                                             RadioButton(
                                                 onClick = { pizza = "small";rub=300 },
