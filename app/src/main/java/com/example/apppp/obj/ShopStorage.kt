@@ -13,6 +13,13 @@ object ShopStorage {
             favorite.add(product)
         }
     }
+    fun deleteLove(product: Product){
+        if(favorite.none{it.id==product.id}){
+
+        }else{
+            favorite.remove(product)
+        }
+    }
     fun addCart(product: Product){
         if(cart.none{it.id==product.id}){
             cart.add(product)

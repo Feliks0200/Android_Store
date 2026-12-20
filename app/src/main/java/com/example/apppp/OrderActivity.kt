@@ -53,7 +53,7 @@ class OrderActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             APPPPTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize()) {
                     OrderMenu()
                 }
             }
