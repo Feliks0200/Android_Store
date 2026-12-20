@@ -89,6 +89,12 @@
             android:label="@string/title_activity_order"
             android:theme="@style/Theme.APPPP"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Profil_Screen.Support.SupportActivity"
+            android:exported="false"
+            android:label="@string/title_activity_support"
+            android:theme="@style/Theme.APPPP"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

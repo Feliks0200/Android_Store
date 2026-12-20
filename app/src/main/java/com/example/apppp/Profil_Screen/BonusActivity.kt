@@ -90,14 +90,8 @@ fun BonusScreen() {
                             .clickable {
                                 val intent = Intent(context, ProfileActivity::class.java)
                                 context.startActivity(intent)
-                            }
-                        ,
-
-
-
+                            },
                         )
-
-
 
                     Text(
                         text = "Мои бонусы",

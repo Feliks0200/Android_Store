@@ -129,8 +129,8 @@ fun RegistrScreen() {
                         )
 
                         Divider(
-                            color = Color(0xFF333333),
-                            thickness = 5.dp,
+                            color = Color(0xFF1E1E1E),
+                            thickness = 10.dp,
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                         )
 
@@ -148,8 +148,8 @@ fun RegistrScreen() {
 
 
                         Divider(
-                            color = Color(0xFF333333),
-                            thickness = 5.dp,
+                            color = Color(0xFF1E1E1E),
+                            thickness = 10.dp,
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
                         )
 
@@ -162,6 +162,11 @@ fun RegistrScreen() {
                                 )
                         )
 
+                        Divider(
+                            color = Color(0xFF1E1E1E),
+                            thickness = 10.dp,
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                        )
 
 
                         Row(

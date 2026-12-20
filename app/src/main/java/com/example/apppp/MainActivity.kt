@@ -376,7 +376,7 @@ fun MainScreen(){
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) {
-        innerPading->
+            innerPading->
         Box(
             modifier = Modifier.fillMaxSize()
                 .padding(innerPading)
