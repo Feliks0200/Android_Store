@@ -13,23 +13,29 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -41,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -53,9 +60,7 @@ class OrderActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             APPPPTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) {
-                    OrderMenu()
-                }
+                OrderMenu()
             }
         }
     }
@@ -65,200 +70,142 @@ class OrderActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun OrderMenu(){
-    val name = rememberTextFieldState()
-    var pizza by remember { mutableStateOf("small") }
-    var cheeze by remember { mutableStateOf(false) }
-    var shrooms by remember { mutableStateOf(false) }
-    var bacon by remember { mutableStateOf(false) }
-    var amount by remember { mutableFloatStateOf(1f) }
-    val payments=listOf("картой","налом","аналом")
-    var selectedpayment by remember { mutableStateOf(payments[0]) }
-    var expanded by remember { mutableStateOf(false) }
-    var rub by remember { mutableIntStateOf(0) }
-    val result by remember { mutableStateOf("") }
-    var delivery by remember { mutableStateOf(false) }
-    Box(modifier = Modifier.background(Color(0xFF141414))){
-        Box(modifier = Modifier
-            .padding(10.dp)
-            .fillMaxSize()
+    var isDelivery by remember { mutableStateOf(false) }
+    val  phoneuser = rememberTextFieldState()
+    val  emailuser = rememberTextFieldState()
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
 
-        ){
-            Box(modifier=Modifier
-                .clip(RoundedCornerShape(15.dp))
-                .background(Color.White)){
-                Column(modifier = Modifier.fillMaxSize()
-                    .background(Color(0xFF333333))) {
-                    Box(modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color(0xFF333333))
-                        .height(100.dp)
-                        .padding(10.dp),
+    ) {innerPadding ->
+        Box(
+            modifier = Modifier.fillMaxSize()
+                .background(color = Color(0xFF141414)
+                )
+        ) {
+            Column(modifier = Modifier
+                .padding(innerPadding)
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxWidth()
+                    ,
+
                     ){
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
 
-                            ) {
+                    Row() {
+                        Icon(
+                            painter = painterResource(R.drawable.white_left_row),
+                            contentDescription = null,
+                            modifier = Modifier.size(35.dp),
+                            tint = Color.White
+                        )
 
-                            Text("Оформление заказа" ,
-                                fontSize = 30.sp,
-                                color = Color.White)
-
-                        }
-                    }
-                    Box(modifier = Modifier.padding(5.dp)){
-                        Column(
-                            modifier = Modifier.background(Color(0xFF333333))
-                        ) {
-                            Text("Имя клиента:",
-                                color = Color.White,
-                                fontSize = 30.sp)
-                            TextField(
-                                state=name,
-                                modifier = Modifier.fillMaxWidth(),
-                                label = {Text("Введите ваше имя:")},
-                                placeholder = {Text("aboba")},
-                                shape = RoundedCornerShape(12.dp),
-                                lineLimits = TextFieldLineLimits.SingleLine
-                            )
-                            Box(modifier = Modifier.fillMaxWidth()){
-                                Column(
-                                    modifier = Modifier
-                                        .background(Color(0xFF333333))
-                                ) {
-                                    Column() {
-                                        Text("Размер пиццы:", fontWeight = FontWeight.Bold, color = Color.White , fontSize = 20.sp)
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            RadioButton(
-                                                onClick = { pizza = "small";rub=300 },
-                                                selected = pizza == "small"
-                                            )
-                                            Text("Маленькая")
-                                            Text("                                     500R")
-                                        }
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            RadioButton(
-                                                onClick = { pizza = "sred";rub=600 },
-                                                selected = pizza == "sred"
-                                            )
-                                            Text("Средняя")
-                                            Text("                                          600R")
-                                        }
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            RadioButton(
-                                                onClick = { pizza = "big";rub=1000 },
-                                                selected = pizza == "big"
-                                            )
-                                            Text("Большая")
-                                            Text("                                         1000R")
-                                        }
-                                        Text("--------------------------------------------------------------------------")
-                                    }
-                                    Column() {
-                                        Text("Доп ингридиенты:", fontWeight = FontWeight.Bold)
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Checkbox(
-                                                checked = cheeze,
-                                                onCheckedChange = {cheeze=it;if(cheeze){rub+=100}else{rub-=100} },
-                                                modifier = Modifier,
-                                            )
-                                            Text("Сыр")
-                                            Text("                                                 +100R")
-                                        }
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Checkbox(
-                                                checked = shrooms,
-                                                onCheckedChange = {shrooms=it;if(shrooms){rub+=80}else{rub-=80}},
-                                                modifier = Modifier,
-                                            )
-                                            Text("Грибы")
-                                            Text("                                              +80R")
-                                        }
-                                        Row(modifier = Modifier.padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Checkbox(
-                                                checked = bacon,
-                                                onCheckedChange = {bacon=it;if(bacon){rub+=150}else{rub-=150}},
-                                                modifier = Modifier,
-                                            )
-                                            Text("Бекон")
-                                            Text("                                              +150R")
-                                        }
-                                        Text("--------------------------------------------------------------------------")
-                                    }
-                                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                        Column {
-                                            Text("Доставка", fontWeight = FontWeight.Bold)
-                                            Text("Дополнительно 200₽", fontWeight = FontWeight.Thin)
-                                        }
-                                        Switch(
-                                            checked = delivery,
-                                            onCheckedChange = { delivery = it;if(cheeze){rub+=200}else{rub-=200} }
-                                        )
-                                    }
-                                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Количество", fontWeight = FontWeight.Bold)
-                                        Text("${amount.toInt()}")
-                                    }
-                                    Slider(
-                                        value = amount,
-                                        onValueChange = { amount=it},
-                                        modifier = Modifier.fillMaxWidth(),
-                                        valueRange = 1f..10f
-                                    )
-
-                                    Text("Способ оплаты")
-                                    ExposedDropdownMenuBox(
-                                        expanded = expanded,
-                                        onExpandedChange = { expanded = !expanded },
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        OutlinedTextField(
-                                            value = selectedpayment,
-                                            onValueChange = {},
-                                            readOnly = true,
-                                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                                            shape = RoundedCornerShape(12.dp),
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                        )
-
-                                        ExposedDropdownMenu(
-                                            expanded = expanded,
-                                            onDismissRequest = { expanded = false }
-                                        ) {
-                                            for (a in payments) {
-                                                DropdownMenuItem(
-                                                    text = { Text(a) },
-                                                    onClick = {
-                                                        selectedpayment = a
-                                                        expanded = false
-                                                    }
-                                                )
-                                            }
-                                        }
-                                    }
-                                    Text("--------------------------------------------------------------------------")
-
-                                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Итого")
-                                        Text("$rub", fontWeight = FontWeight.Bold, color = Color.Red)
-                                    }
-                                    Button(modifier = Modifier.fillMaxWidth(), onClick = { println("но ничего не произошло")}) {Text("Оформить заказ") }
-                                    Button(modifier = Modifier.fillMaxWidth(), onClick = {
-                                        rub=0;
-                                        cheeze=false;
-                                        shrooms=false;
-                                        bacon=false;
-                                        pizza="small";
-                                        delivery=false;
-                                        amount=1f;
-                                    }) {Text("Сбросить") }
-                                }
-                            }
-                        }
+                        Text("Оформление заказа",
+                            fontSize = 30.sp,
+                            modifier = Modifier.padding(start = 25.dp),
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
+                Box(modifier = Modifier.padding(top = 10.dp, start = 15.dp)) {
+                    Text("1. Данные покупателя",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,)
+                }
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 15.dp, end = 15.dp , top = 10.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF1E1E1E),
+                    )
+                ) { Column() {
+                            TextField(
+                                state = phoneuser,
+                                placeholder = { Text("Номер телефона", color = Color(0xFF807C7C)) },
+                                shape =  RoundedCornerShape(20.dp),
+                                colors = TextFieldDefaults.colors(
+                                    focusedContainerColor = Color(0xFF525151),
+                                    unfocusedContainerColor = Color(0xFF525151),
+                                    ),
+                                modifier = Modifier.padding(start = 40.dp , top = 10.dp)
+                            )
+
+                            TextField(
+                                state = emailuser,
+                                placeholder = { Text("Ваш email", color = Color(0xFF807C7C)) },
+                                shape =  RoundedCornerShape(20.dp),
+                                colors = TextFieldDefaults.colors(
+                                    focusedContainerColor = Color(0xFF525151),
+                                    unfocusedContainerColor = Color(0xFF525151),
+                                ),
+                                modifier = Modifier.padding(start = 40.dp , bottom = 10.dp)
+                                    .padding(top = 10.dp)
+                            )
+                        }
+                }
+
+                Box(modifier = Modifier.padding(top = 10.dp, start = 15.dp)) {
+                    Text("1.Способ получение",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,)
+                }
+                Box(
+                    contentAlignment = Alignment.Center
+                ) {
+                  Column(
+
+                  ) {
+                      Row() {
+                          Text("Самовывоз",
+                              fontSize = 17.sp,
+                              modifier = Modifier.padding(start = 25.dp, top = 15.dp),
+                              color = Color.White,
+                              fontWeight = FontWeight.Bold,
+                          )
+                          Switch(
+                              checked = isDelivery,
+                              onCheckedChange = { isDelivery = it },
+                              modifier = Modifier.size(10.dp, 10.dp)
+                                  .padding(start =210.dp , top = 17.dp),
+                              colors = SwitchDefaults.colors(
+                                  checkedThumbColor = Color.White,
+                                  checkedTrackColor = Color(0xFF25D366),
+                                  uncheckedThumbColor = Color.White,
+                                  uncheckedTrackColor = Color(0xFFCCCCCC)
+                              )
+                          )
+                      }
+
+                      Row() {
+                          Text("Доставка",
+                              fontSize = 17.sp,
+                              modifier = Modifier.padding(start = 25.dp, top = 15.dp),
+                              color = Color.White,
+                              fontWeight = FontWeight.Bold,
+                          )
+                          Switch(
+                              checked = isDelivery,
+                              onCheckedChange = { isDelivery = it },
+                              modifier = Modifier.size(10.dp, 10.dp)
+                                  .padding(start =228.dp , top = 17.dp , ),
+                              colors = SwitchDefaults.colors(
+                                  checkedThumbColor = Color.White,
+                                  checkedTrackColor = Color(0xFF25D366),
+                                  uncheckedThumbColor = Color.White,
+                                  uncheckedTrackColor = Color(0xFFCCCCCC)
+                              )
+                          )
+                      }
+
+                  }
+                }
+
             }
         }
+
     }
 }
