@@ -85,6 +85,7 @@ fun StartScreen(){
     }
     val scope = rememberCoroutineScope()
     var aboba by remember { mutableStateOf(false) }
+    var order_access by remember { mutableStateOf(false) }
 
     var showDialogTrans by remember{mutableStateOf(false)}
 
@@ -99,8 +100,10 @@ fun StartScreen(){
 
     if(products.isEmpty()){
         aboba=false
+        order_access=false
     }else{
         aboba=true
+        order_access=true
     }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -219,7 +222,8 @@ fun StartScreen(){
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF2E7D32),
                     contentColor = Color.White
-                )
+                ),
+                enabled = order_access
             ) {
                 Text("Оформить заказ", fontSize = 18.sp)
             }
