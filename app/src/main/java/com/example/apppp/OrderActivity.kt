@@ -1,10 +1,12 @@
 package com.example.apppp
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -42,16 +45,19 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apppp.Profil_Screen.ProfileActivity
 import com.example.apppp.ui.theme.APPPPTheme
 
 class OrderActivity : ComponentActivity() {
@@ -70,9 +76,13 @@ class OrderActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun OrderMenu(){
+    val context = LocalContext.current
     var isDelivery by remember { mutableStateOf(false) }
     val  phoneuser = rememberTextFieldState()
     val  emailuser = rememberTextFieldState()
+    var statusButton  by rememberSaveable {mutableIntStateOf(0)  }
+    var shopAddress by rememberSaveable { mutableStateOf("")}
+    var homeAddress by rememberSaveable { mutableStateOf("")}
     Scaffold(
         modifier = Modifier.fillMaxSize(),
 
@@ -95,8 +105,13 @@ fun OrderMenu(){
                         Icon(
                             painter = painterResource(R.drawable.white_left_row),
                             contentDescription = null,
-                            modifier = Modifier.size(35.dp),
+                            modifier = Modifier.size(35.dp)
+                                .clickable{
+                                    val intent = Intent(context, CartActivity::class.java)
+                                    context.startActivity(intent)
+                                },
                             tint = Color.White
+
                         )
 
                         Text("Оформление заказа",
@@ -147,65 +162,150 @@ fun OrderMenu(){
                         }
                 }
 
-                Box(modifier = Modifier.padding(top = 10.dp, start = 15.dp)) {
-                    Text("1.Способ получение",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,)
-                }
-                Box(
-                    contentAlignment = Alignment.Center
-                ) {
+
+
                   Column(
+                      modifier = Modifier
 
+                          .padding(16.dp),
+                      verticalArrangement = Arrangement.spacedBy(16.dp)
                   ) {
-                      Row() {
-                          Text("Самовывоз",
-                              fontSize = 17.sp,
-                              modifier = Modifier.padding(start = 25.dp, top = 15.dp),
-                              color = Color.White,
-                              fontWeight = FontWeight.Bold,
-                          )
-                          Switch(
-                              checked = isDelivery,
-                              onCheckedChange = { isDelivery = it },
-                              modifier = Modifier.size(10.dp, 10.dp)
-                                  .padding(start =210.dp , top = 17.dp),
-                              colors = SwitchDefaults.colors(
-                                  checkedThumbColor = Color.White,
-                                  checkedTrackColor = Color(0xFF25D366),
-                                  uncheckedThumbColor = Color.White,
-                                  uncheckedTrackColor = Color(0xFFCCCCCC)
-                              )
-                          )
-                      }
+                      Text("2.Способ получение",
+                          color = Color.White,
+                          fontSize = 20.sp,
+                          fontWeight = FontWeight.Bold,
+                          modifier = Modifier.padding(start = 15.dp))
 
                       Row() {
-                          Text("Доставка",
-                              fontSize = 17.sp,
-                              modifier = Modifier.padding(start = 25.dp, top = 15.dp),
+
+                            TabButton(
+                                text = "Самовывоз",
+                                Selected = statusButton == 0,
+                                onClick = { statusButton= 0 },
+                                modifier = Modifier.weight(1f)
+                            )
+
+                          TabButton(
+                              text = "Доставка",
+                              Selected = statusButton == 1,
+                              onClick = { statusButton= 1 },
+                              modifier = Modifier.weight(1f),
+                          )
+
+                          TabButton(
+                              text = "Пункт выдачи",
+                              Selected = statusButton == 2,
+                              onClick = { statusButton= 2 },
+                              modifier = Modifier.weight(1f),
+                          )
+
+
+                          }
+
+
+                      if (statusButton == 0){
+                          Text("Ближайший к вам адрес магазина поставлен по умолчанию",
                               color = Color.White,
+                              fontWeight = FontWeight.Bold)
+
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
                               fontWeight = FontWeight.Bold,
-                          )
-                          Switch(
-                              checked = isDelivery,
-                              onCheckedChange = { isDelivery = it },
-                              modifier = Modifier.size(10.dp, 10.dp)
-                                  .padding(start =228.dp , top = 17.dp , ),
-                              colors = SwitchDefaults.colors(
-                                  checkedThumbColor = Color.White,
-                                  checkedTrackColor = Color(0xFF25D366),
-                                  uncheckedThumbColor = Color.White,
-                                  uncheckedTrackColor = Color(0xFFCCCCCC)
-                              )
-                          )
+                              modifier = Modifier.padding(start = 15.dp))
+
+                          Column(
+                              modifier = Modifier,
+                              verticalArrangement = Arrangement.spacedBy(16.dp)
+                          ) {
+
+
+                              Row() {
+                                  TabButton(
+                                      text = "Онлайн",
+                                      Selected = statusButton == 0,
+                                      onClick = { statusButton= 0 },
+                                      modifier = Modifier.weight(1f)
+                                  )
+
+                                  TabButton(
+                                      text = "При получении",
+                                      Selected = statusButton == 1,
+                                      onClick = { statusButton= 1},
+                                      modifier = Modifier.weight(1f)
+                                  )
+
+                                  TabButton(
+                                      text = "В кредит",
+                                      Selected = statusButton == 2,
+                                      onClick = { statusButton= 2},
+                                      modifier = Modifier.weight(1f)
+                                  )
+                              }
+                          }
+
                       }
+
+                      if (statusButton == 1){
+                          OutlinedTextField(
+                              value = homeAddress,
+                              onValueChange = { homeAddress = it },
+                              label = { Text("Введите ваш адрес") },
+                              modifier = Modifier.fillMaxWidth(),
+                              shape = RoundedCornerShape(14.dp)
+                          )
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
+                              fontWeight = FontWeight.Bold,
+                              modifier = Modifier.padding(start = 15.dp))
+
+
+
+                      }
+
+                      if (statusButton == 2){
+                          Text("Ближайший к вам адрес пункта выдачи поставлен по умолчанию",
+                              color = Color.White,
+                              fontWeight = FontWeight.Bold)
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
+                              fontWeight = FontWeight.Bold,
+                              modifier = Modifier.padding(start = 15.dp))
+                      }
+
+
 
                   }
+
+
+
                 }
 
             }
         }
 
+    }
+
+
+
+@Composable
+fun TabButton(text: String, Selected: Boolean, onClick: () -> Unit ,  modifier: Modifier = Modifier ) {
+    Box(
+        modifier = modifier
+
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (Selected) Color.White else Color.Transparent)
+            .clickable { onClick() }
+            .padding(vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            color = if (Selected) Color.Black else Color(0xFF777777),
+            fontWeight = if (Selected) FontWeight.Bold else FontWeight.Normal,
+            fontSize = 14.sp
+        )
     }
 }
