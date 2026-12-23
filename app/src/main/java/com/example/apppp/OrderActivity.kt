@@ -166,11 +166,11 @@ fun OrderMenu(){
 
                   Column(
                       modifier = Modifier
-                          .fillMaxSize()
+
                           .padding(16.dp),
                       verticalArrangement = Arrangement.spacedBy(16.dp)
                   ) {
-                      Text("1.Способ получение",
+                      Text("2.Способ получение",
                           color = Color.White,
                           fontSize = 20.sp,
                           fontWeight = FontWeight.Bold,
@@ -198,31 +198,89 @@ fun OrderMenu(){
                               onClick = { statusButton= 2 },
                               modifier = Modifier.weight(1f),
                           )
+
+
                           }
 
-                        if (statusButton == 1){
-                            OutlinedTextField(
-                                value = homeAddress,
-                                onValueChange = { homeAddress = it },
-                                label = { Text("Введите ваш адрес") },
-                                placeholder = { Text("г. Москва, ул. Примерная, д. 1") },
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(14.dp)
-                            )
-                        }
+
                       if (statusButton == 0){
                           Text("Ближайший к вам адрес магазина поставлен по умолчанию",
                               color = Color.White,
                               fontWeight = FontWeight.Bold)
+
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
+                              fontWeight = FontWeight.Bold,
+                              modifier = Modifier.padding(start = 15.dp))
+
+                          Column(
+                              modifier = Modifier,
+                              verticalArrangement = Arrangement.spacedBy(16.dp)
+                          ) {
+
+
+                              Row() {
+                                  TabButton(
+                                      text = "Онлайн",
+                                      Selected = statusButton == 0,
+                                      onClick = { statusButton= 0 },
+                                      modifier = Modifier.weight(1f)
+                                  )
+
+                                  TabButton(
+                                      text = "При получении",
+                                      Selected = statusButton == 1,
+                                      onClick = { statusButton= 1},
+                                      modifier = Modifier.weight(1f)
+                                  )
+
+                                  TabButton(
+                                      text = "В кредит",
+                                      Selected = statusButton == 2,
+                                      onClick = { statusButton= 2},
+                                      modifier = Modifier.weight(1f)
+                                  )
+                              }
+                          }
+
                       }
+
+                      if (statusButton == 1){
+                          OutlinedTextField(
+                              value = homeAddress,
+                              onValueChange = { homeAddress = it },
+                              label = { Text("Введите ваш адрес") },
+                              modifier = Modifier.fillMaxWidth(),
+                              shape = RoundedCornerShape(14.dp)
+                          )
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
+                              fontWeight = FontWeight.Bold,
+                              modifier = Modifier.padding(start = 15.dp))
+
+
+
+                      }
+
                       if (statusButton == 2){
                           Text("Ближайший к вам адрес пункта выдачи поставлен по умолчанию",
                               color = Color.White,
                               fontWeight = FontWeight.Bold)
+                          Text("3.Способ оплаты",
+                              color = Color.White,
+                              fontSize = 20.sp,
+                              fontWeight = FontWeight.Bold,
+                              modifier = Modifier.padding(start = 15.dp))
                       }
 
 
+
                   }
+
+
+
                 }
 
             }
