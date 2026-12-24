@@ -8,5 +8,4 @@ data class ProductDto(
     val price: Double,
     val category: String?,
     val image_url: String?,
-
 )

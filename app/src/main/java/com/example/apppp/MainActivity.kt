@@ -2,6 +2,7 @@ package com.example.apppp
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -38,10 +39,13 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,12 +59,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.apppp.Data_Class.MenuItem
 import com.example.apppp.Data_Class.Product
 import com.example.apppp.Profil_Screen.ProfileActivity
 import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
 import kotlinx.coroutines.launch
+import org.jetbrains.annotations.Async
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,58 +105,53 @@ fun MainScreen(){
 
 @Composable
 fun CatalogScreen(snackbarHostState: SnackbarHostState){
-    var products = mutableListOf<Product>()
-    val scope = rememberCoroutineScope()
-    for(i: Int in 1..100){
-        products.add(
-            Product(
-                i,
-                "Наушники$i",
-                "Беспроводные наушники с мягким покрытием белого цвета",
-                i * i,
-                R.drawable.aboba
-            )
-        )
+    var products by remember {
+        mutableStateOf<List<Product>>(emptyList())
+    }
+    LaunchedEffect(Unit) {
+        try {
+            val response = RetrofitClient.api.getProducts()
+            Log.d("ShopAPi", "получил товар ${response.size}")
+            products = RetrofitClient.api.getProducts().map {
+                Product(
+                    id=it.id,
+                    name = it.name,
+
+                    description = it.description?:"",
+                    price = it.price,
+                    image = R.drawable.account,
+                    imageUrl = it.image_url
+                )
+            }
+
+        }catch (e:kotlinx.coroutines.CancellationException){
+            throw e
+        }catch (e: Exception){
+            Log.e("ShopApi" , "ошибка загрузки товара", e)
+        }
     }
 
-    LazyVerticalGrid(
-        modifier = Modifier.background(Color(0xFF121215)),
+    LazyVerticalGrid (
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(products,key={it.id}){index ->ProductCard(product=index,onCart={
-            ShopStorage.addCart(index)
-            scope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message="Товар добавлен в корзину",
-                    actionLabel = "Отменить",
-                    duration = SnackbarDuration.Long
-                )
-                if (result== SnackbarResult.ActionPerformed){
-                    ShopStorage.deleteCart(index)
-                }
-            }
-        }, onLove = {
-            ShopStorage.addLove(index)
-            scope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message="Товар добавлен в избранное",
-                    actionLabel = "Отменить",
-                    duration = SnackbarDuration.Long
-                )
-                if (result== SnackbarResult.ActionPerformed){
-                    ShopStorage.deleteLove(index)
-                }
-            }
-        })}
+        items(products,key={it.id}){ product->ProductCard(product)
+        }
     }
+
+
 }
 
 
+
+
+
+
+
 @Composable
-fun ProductCard(product: Product, onCart: () -> Unit, onLove: () -> Unit) {
+fun ProductCard(product: Product, onCart: () -> Unit = {}, onLove: () -> Unit = {}) {
     val context = LocalContext.current
 
     Card(
@@ -166,6 +167,8 @@ fun ProductCard(product: Product, onCart: () -> Unit, onLove: () -> Unit) {
                 putExtra("image", product.image)
                 putExtra("price", product.price)
                 putExtra("description", product.description)
+                putExtra("imageUrl", product.imageUrl
+                )
             }
             context.startActivity(intent)
         }
@@ -177,15 +180,19 @@ fun ProductCard(product: Product, onCart: () -> Unit, onLove: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Image(
-                painter = painterResource(product.image),
-                contentDescription = product.name,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(12.dp, RoundedCornerShape(12.dp))
-                    .clip(RoundedCornerShape(12.dp)),
-                contentScale = ContentScale.Fit
-            )
+           AsyncImage(
+               model = product.imageUrl,
+               contentDescription =  product.name,
+                       modifier = Modifier
+                       .fillMaxWidth()
+                   .shadow(12.dp, RoundedCornerShape(12.dp))
+                   .clip(RoundedCornerShape(12.dp)),
+               contentScale = ContentScale.Fit,
+               placeholder = painterResource(product.image),
+               error = painterResource(product.image),
+               fallback = painterResource(product.image)
+           )
+
         }
         Column(
             modifier = Modifier

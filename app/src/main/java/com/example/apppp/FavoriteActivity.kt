@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.apppp.Data_Class.Product
 import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
@@ -157,14 +158,17 @@ fun ProductCard1(product: Product) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Image(
-                painter = painterResource(product.image),
-                contentDescription = product.name,
+            AsyncImage(
+                model = product.imageUrl,
+                contentDescription =  product.name,
                 modifier = Modifier
                     .fillMaxWidth()
                     .shadow(12.dp, RoundedCornerShape(12.dp))
                     .clip(RoundedCornerShape(12.dp)),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
+                placeholder = painterResource(product.image),
+                error = painterResource(product.image),
+                fallback = painterResource(product.image)
             )
         }
         Column(

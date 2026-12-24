@@ -7,14 +7,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -25,12 +23,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,10 +42,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.apppp.Data_Class.Product
 import com.example.apppp.obj.ShopStorage
 import com.example.apppp.ui.theme.APPPPTheme
-import kotlinx.coroutines.launch
 
 class ProductActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +53,7 @@ class ProductActivity : ComponentActivity() {
         enableEdgeToEdge()
         val id=intent.getIntExtra("id",0)
         val name=intent.getStringExtra("name")?:""
-        val price=intent.getIntExtra("price",0)
+        val price=intent.getDoubleExtra("price",0.0)
         val image=intent.getIntExtra("image",0)
         val description=intent.getStringExtra("description")?:""
 
@@ -80,7 +74,7 @@ class ProductActivity : ComponentActivity() {
 fun ProductScreen(
     id: Int,
     name: String,
-    price: Int,
+    price: Double,
     image: Int,
     description: String,
     onBack: () -> Unit
@@ -134,15 +128,17 @@ fun ProductScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Image(
-                        painter = painterResource(image),
-                        contentDescription = name,
+                    AsyncImage(
+                        model = product.imageUrl,
+                        contentDescription =  product.name,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(240.dp)
                             .shadow(12.dp, RoundedCornerShape(12.dp))
                             .clip(RoundedCornerShape(12.dp)),
-                        contentScale = ContentScale.Fit
+                        contentScale = ContentScale.Fit,
+                        placeholder = painterResource(product.image),
+                        error = painterResource(product.image),
+                        fallback = painterResource(product.image)
                     )
 
                     Text(
@@ -282,6 +278,6 @@ fun ProductScreen(
 @Composable
 fun GreetingPreview5() {
     APPPPTheme {
-        ProductScreen(0,"aboba",333,R.drawable.aboba,"abobas",{})
+        ProductScreen(0,"aboba",333.0,R.drawable.aboba,"abobas",{})
     }
 }
